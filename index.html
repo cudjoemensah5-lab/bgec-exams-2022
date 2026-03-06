@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGEC103 – Business Communication Week 3 | HangOut Publications</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #0d1b4b;
+  --navy2:  #1a2d6b;
+  --gold:   #c9982a;
+  --gold2:  #f4c355;
+  --cream:  #fdf8ee;
+  --ink:    #12161f;
+  --muted:  #5c6070;
+  --green:  #1a6b3c;
+  --red:    #b91c1c;
+  --white:  #ffffff;
+  --k1:#c9001a; --k2:#c9982a; --k3:#006400; --k4:#000080; --k5:#ffd700;
+  --r: 16px;
+  --shadow: 0 8px 40px rgba(13,27,75,.15);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+
+/* ── KENTE ── */
+.kente{height:14px;background:repeating-linear-gradient(90deg,
+  var(--k1) 0,var(--k1) 16px,var(--k5) 16px,var(--k5) 32px,
+  var(--k3) 32px,var(--k3) 48px,var(--k4) 48px,var(--k4) 64px,
+  var(--k2) 64px,var(--k2) 80px,#8b0000 80px,#8b0000 96px);
+  animation:kenteMove 2s linear infinite;}
+@keyframes kenteMove{from{background-position:0 0}to{background-position:96px 0}}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;animation:fadeUp .5s ease both;}
+.screen.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,152,42,.4)}70%{box-shadow:0 0 0 14px rgba(201,152,42,0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+
+/* ══════════ PASSWORD SCREEN ══════════ */
+#passwordScreen{
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 50%,#0a2240 100%);
+  display:none; align-items:center; justify-content:center;
+  flex-direction:column; padding:40px 20px; text-align:center;
+  position:relative; overflow:hidden;
+}
+#passwordScreen.active{display:flex;}
+.pw-bg-shape{position:absolute;border-radius:50%;opacity:.05;background:white;}
+.pw-bg1{width:400px;height:400px;top:-150px;left:-150px;animation:float 8s ease-in-out infinite;}
+.pw-bg2{width:300px;height:300px;bottom:-100px;right:-100px;animation:float 6s ease-in-out infinite 2s;}
+
+.pw-logo{margin-bottom:24px;animation:float 4s ease-in-out infinite;}
+.pw-logo svg{width:90px;height:90px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5));}
+
+.pw-card{
+  background:rgba(255,255,255,.08); backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.15); border-radius:24px;
+  padding:40px 36px; max-width:440px; width:100%;
+  box-shadow:0 24px 80px rgba(0,0,0,.4);
+}
+.pw-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:white;margin-bottom:6px;}
+.pw-sub{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:28px;line-height:1.5;}
+.pw-course{display:inline-block;background:rgba(201,152,42,.3);border:1px solid var(--gold);
+  color:var(--gold2);font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;}
+
+.pw-input-wrap{position:relative;margin-bottom:16px;}
+.pw-input{
+  width:100%;padding:14px 50px 14px 18px;border-radius:12px;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);
+  color:white;font-size:16px;letter-spacing:3px;font-family:'DM Sans',sans-serif;
+  outline:none;transition:.2s;
+}
+.pw-input::placeholder{letter-spacing:0;color:rgba(255,255,255,.4);}
+.pw-input:focus{border-color:var(--gold);background:rgba(255,255,255,.15);}
+.pw-eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  cursor:pointer;color:rgba(255,255,255,.5);font-size:18px;user-select:none;transition:.2s;}
+.pw-eye:hover{color:var(--gold2);}
+
+.pw-btn{
+  width:100%;padding:15px;border-radius:12px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--navy);font-weight:800;font-size:16px;font-family:'DM Sans',sans-serif;
+  transition:.2s;box-shadow:0 6px 24px rgba(201,152,42,.4);
+}
+.pw-btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,152,42,.5);}
+.pw-attempts{margin-top:14px;font-size:13px;color:rgba(255,255,255,.5);}
+.pw-attempts span{color:#f87171;font-weight:700;}
+.pw-error{color:#f87171;font-size:13px;margin-top:8px;display:none;}
+
+/* ══════════ LOCKED SCREEN ══════════ */
+#lockedScreen{
+  background:linear-gradient(160deg,#1a0000,#3b0000);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;padding:40px 20px;text-align:center;
+}
+#lockedScreen.active{display:flex;}
+.locked-icon{font-size:72px;margin-bottom:20px;animation:float 3s ease-in-out infinite;}
+.locked-title{font-family:'Playfair Display',serif;font-size:28px;color:white;margin-bottom:10px;}
+.locked-sub{font-size:14px;color:rgba(255,255,255,.6);max-width:400px;line-height:1.6;}
+
+/* ══════════ REGISTER SCREEN ══════════ */
+#registerScreen{
+  background:linear-gradient(160deg,var(--navy) 0%,#1a3a6b 60%,var(--navy2) 100%);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;padding:80px 20px 40px;
+}
+#registerScreen.active{display:flex;}
+.reg-card{
+  background:white;border-radius:24px;padding:40px 36px;
+  max-width:500px;width:100%;box-shadow:var(--shadow);
+}
+.reg-header{text-align:center;margin-bottom:28px;}
+.reg-logo{margin-bottom:16px;}
+.reg-logo svg{width:56px;height:56px;}
+.reg-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--navy);margin-bottom:4px;}
+.reg-sub{font-size:13px;color:var(--muted);}
+
+.field-group{margin-bottom:18px;}
+.field-label{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;}
+.field-input,.field-select{
+  width:100%;padding:12px 16px;border-radius:10px;
+  border:1.5px solid #e2e8f0;font-size:14px;font-family:'DM Sans',sans-serif;
+  color:var(--ink);outline:none;transition:.2s;background:white;
+}
+.field-input:focus,.field-select:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(13,27,75,.1);}
+.start-btn{
+  width:100%;padding:15px;border-radius:12px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;font-weight:800;font-size:16px;font-family:'DM Sans',sans-serif;
+  margin-top:8px;transition:.2s;box-shadow:0 6px 24px rgba(13,27,75,.3);
+}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(13,27,75,.4);}
+
+/* ══════════ EXAM SCREEN ══════════ */
+#examScreen{background:var(--cream);display:none;}
+#examScreen.active{display:block;}
+
+.exam-header{
+  position:sticky;top:0;z-index:100;
+  background:white;border-bottom:3px solid transparent;
+  border-image:repeating-linear-gradient(90deg,var(--k1) 0,var(--k1) 16px,var(--k5) 16px,var(--k5) 32px,var(--k3) 32px,var(--k3) 48px,var(--k4) 48px,var(--k4) 64px,var(--k2) 64px,var(--k2) 80px) 3;
+  padding:10px 20px;box-shadow:0 2px 20px rgba(0,0,0,.1);
+}
+.exam-header-inner{
+  max-width:900px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.exam-logo-wrap{display:flex;align-items:center;gap:8px;}
+.exam-logo-wrap svg{width:36px;height:36px;}
+.exam-brand .name{font-family:'Playfair Display',serif;font-size:14px;font-weight:900;}
+.brand-t{color:#008080;}.brand-o{color:var(--gold);}
+.exam-brand .course-tag{font-size:10px;color:var(--muted);letter-spacing:.5px;}
+
+.timer-block{display:flex;align-items:center;gap:8px;}
+.timer-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.timer-value{
+  font-family:'Playfair Display',serif;font-size:28px;font-weight:700;
+  color:var(--navy);min-width:80px;text-align:center;
+}
+.timer-value.warning{color:#d97706;animation:pulse 1s infinite;}
+.timer-value.danger{color:var(--red);animation:pulse .5s infinite;}
+
+.progress-bar-wrap{height:5px;background:#e2e8f0;border-radius:3px;margin-top:4px;}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--navy),var(--gold));border-radius:3px;transition:.5s;}
+
+.submit-btn-header{
+  padding:9px 20px;border-radius:50px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;font-weight:700;font-size:13px;font-family:'DM Sans',sans-serif;
+  transition:.2s;white-space:nowrap;
+}
+.submit-btn-header:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(13,27,75,.35);}
+
+/* ── EXAM BODY ── */
+.exam-body{max-width:900px;margin:0 auto;padding:24px 16px 60px;}
+.student-banner{
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;border-radius:14px;padding:14px 20px;margin-bottom:24px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.student-info-name{font-weight:700;font-size:15px;}
+.student-info-sub{font-size:12px;opacity:.7;}
+.exam-progress-text{font-size:12px;opacity:.7;text-align:right;}
+
+.section-header{
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;border-radius:14px;padding:16px 24px;margin-bottom:20px;margin-top:32px;
+}
+.section-header h2{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;}
+.section-header p{font-size:13px;opacity:.75;margin-top:4px;}
+
+/* MCQ */
+.mcq-card{
+  background:white;border-radius:16px;margin-bottom:16px;
+  box-shadow:0 2px 12px rgba(0,0,0,.07);border:1.5px solid #f0f0f0;
+  transition:.2s; overflow:hidden;
+}
+.mcq-card.answered{border-color:var(--navy);box-shadow:0 4px 20px rgba(13,27,75,.12);}
+.mcq-card.required-alert{border-color:var(--red);animation:shake .3s ease;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.mcq-card-top{padding:18px 20px 14px;}
+.mcq-num{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.mcq-q{font-size:14px;font-weight:600;color:var(--ink);line-height:1.6;}
+
+.mcq-opts{padding:0 12px 14px;}
+.mcq-opt{
+  display:flex;align-items:flex-start;gap:12px;padding:10px 12px;
+  border-radius:10px;cursor:pointer;margin-bottom:6px;
+  border:1.5px solid #f0f0f0;transition:.15s;
+}
+.mcq-opt:hover{background:#f8f9ff;border-color:#c7d0ef;}
+.mcq-opt input[type=radio]{display:none;}
+.mcq-opt-dot{
+  width:18px;height:18px;border-radius:50%;border:2px solid #d1d5db;
+  flex-shrink:0;margin-top:2px;transition:.15s;
+  display:flex;align-items:center;justify-content:center;
+}
+.mcq-opt.selected{background:#eef1fb;border-color:var(--navy);}
+.mcq-opt.selected .mcq-opt-dot{background:var(--navy);border-color:var(--navy);}
+.mcq-opt.selected .mcq-opt-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:white;}
+.mcq-opt-text{font-size:13px;color:var(--ink);line-height:1.5;}
+
+/* THEORY */
+.theory-card{
+  background:white;border-radius:16px;margin-bottom:16px;
+  box-shadow:0 2px 12px rgba(0,0,0,.07);border:1.5px solid #f0f0f0;
+  padding:20px;transition:.2s;
+}
+.theory-card.answered{border-color:var(--green);}
+.theory-num{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.theory-q{font-size:14px;font-weight:600;color:var(--ink);line-height:1.6;margin-bottom:14px;}
+.theory-ta{
+  width:100%;min-height:120px;padding:12px 14px;border-radius:10px;
+  border:1.5px solid #e2e8f0;font-size:13px;font-family:'DM Sans',sans-serif;
+  line-height:1.6;resize:vertical;outline:none;transition:.2s;color:var(--ink);
+}
+.theory-ta:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(13,27,75,.08);}
+
+.voice-row{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap;}
+.voice-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 18px;
+  border-radius:50px;border:1.5px solid var(--navy);background:white;
+  color:var(--navy);font-weight:700;font-size:12px;font-family:'DM Sans',sans-serif;
+  cursor:pointer;transition:.2s;
+}
+.voice-btn:hover{background:var(--navy);color:white;}
+.voice-btn.recording{background:var(--red);border-color:var(--red);color:white;animation:pulse .8s infinite;}
+.voice-status{font-size:12px;color:var(--muted);}
+
+/* ══════════ MODALS ══════════ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.65);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.show{display:flex;}
+
+/* Motivational modal */
+.motiv-modal{
+  background:white;border-radius:24px;max-width:440px;width:100%;
+  overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4);
+  animation:fadeUp .4s ease both;
+}
+.motiv-top{
+  padding:28px 28px 20px;
+  background:linear-gradient(160deg,var(--navy),var(--navy2));
+  text-align:center;
+}
+.motiv-icon{font-size:52px;margin-bottom:10px;display:block;}
+.motiv-tribe{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;
+  color:var(--gold2);margin-bottom:8px;}
+.motiv-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:white;margin-bottom:6px;}
+.motiv-proverb{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;
+  color:var(--gold2);line-height:1.5;margin-bottom:4px;}
+.motiv-translation{font-size:12px;color:rgba(255,255,255,.65);}
+.motiv-bottom{padding:16px 28px 24px;text-align:center;}
+.motiv-msg{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+.motiv-resume-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;padding:12px 28px;border-radius:50px;border:none;
+  font-weight:800;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;
+  transition:.2s;
+}
+.motiv-resume-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,27,75,.35);}
+.motiv-paused-badge{
+  display:inline-block;background:rgba(201,152,42,.2);border:1px solid var(--gold);
+  color:var(--gold);font-size:10px;font-weight:700;padding:3px 10px;
+  border-radius:20px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;
+}
+
+/* Confirm modal */
+.confirm-modal{
+  background:white;border-radius:20px;max-width:400px;width:100%;
+  padding:32px;box-shadow:0 24px 60px rgba(0,0,0,.3);
+  animation:fadeUp .3s ease both;text-align:center;
+}
+.confirm-icon{font-size:48px;margin-bottom:12px;}
+.confirm-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.confirm-text{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:24px;}
+.confirm-btns{display:flex;gap:12px;justify-content:center;}
+.btn-cancel{
+  padding:11px 24px;border-radius:50px;border:1.5px solid #e2e8f0;
+  background:white;font-weight:700;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:.2s;
+}
+.btn-cancel:hover{border-color:var(--navy);color:var(--navy);}
+.btn-confirm{
+  padding:11px 24px;border-radius:50px;border:none;
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;font-weight:700;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:.2s;
+}
+.btn-confirm:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(13,27,75,.35);}
+
+/* ══════════ RESULT SCREEN ══════════ */
+#resultScreen{background:var(--cream);display:none;}
+#resultScreen.active{display:block;}
+.result-body{max-width:860px;margin:0 auto;padding:24px 16px 60px;}
+
+.score-card{
+  background:white;border-radius:24px;margin-bottom:24px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.score-card-top{
+  background:linear-gradient(160deg,var(--navy),var(--navy2));
+  padding:36px 28px;text-align:center;color:white;
+}
+.result-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:4px;}
+.result-meta{font-size:13px;opacity:.7;margin-bottom:24px;}
+.grade-badge{
+  display:inline-block;width:90px;height:90px;border-radius:50%;
+  font-family:'Playfair Display',serif;font-size:40px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+  border:4px solid rgba(255,255,255,.3);
+}
+.grade-A{background:linear-gradient(135deg,#047857,#10b981);}
+.grade-B{background:linear-gradient(135deg,#1e40af,#3b82f6);}
+.grade-C{background:linear-gradient(135deg,#d97706,#f59e0b);}
+.grade-D{background:linear-gradient(135deg,#9a3412,#ea580c);}
+.grade-F{background:linear-gradient(135deg,#991b1b,#dc2626);}
+
+.score-text{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:white;margin-bottom:4px;}
+.score-sub{font-size:13px;opacity:.7;margin-bottom:20px;}
+.stats-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.stat-chip{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 18px;text-align:center;}
+.stat-chip .sv{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:white;}
+.stat-chip .sl{font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+
+.score-card-bottom{padding:24px 28px;}
+.motiv-box{
+  background:linear-gradient(135deg,#f0f4ff,#eef9f4);
+  border-radius:14px;padding:20px;border-left:4px solid var(--navy);margin-bottom:20px;
+}
+.motiv-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:var(--navy);line-height:1.6;margin-bottom:8px;}
+.motiv-credit{font-size:11px;color:var(--muted);font-weight:700;}
+.tips-box h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;}
+.tip-item{font-size:13px;color:var(--muted);padding:6px 0 6px 16px;position:relative;line-height:1.5;}
+.tip-item::before{content:'✦';position:absolute;left:0;color:var(--gold);font-size:10px;top:8px;}
+
+.share-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:50px;
+  background:#25D366;color:white;font-weight:700;font-size:13px;
+  transition:.2s;text-decoration:none;
+}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,211,102,.4);}
+.btn-mail{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:50px;
+  background:var(--red);color:white;font-weight:700;font-size:13px;
+  transition:.2s;text-decoration:none;
+}
+.btn-mail:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(185,28,28,.35);}
+
+/* Breakdown */
+.breakdown-card{
+  background:white;border-radius:20px;margin-bottom:20px;
+  box-shadow:0 2px 14px rgba(0,0,0,.07);overflow:hidden;
+}
+.bd-header{
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;padding:16px 24px;
+  font-family:'Playfair Display',serif;font-size:17px;font-weight:700;
+}
+.bd-body{padding:0 20px 16px;}
+.bd-item{
+  display:grid;grid-template-columns:32px 1fr auto;
+  gap:10px;align-items:start;padding:12px 0;
+  border-bottom:1px solid #f5f5f5;
+}
+.bd-item:last-child{border-bottom:none;}
+.bd-num{font-size:11px;font-weight:800;color:var(--gold);padding-top:2px;}
+.bd-q{font-size:12px;color:var(--ink);line-height:1.5;}
+.bd-ans{font-size:11px;font-weight:700;white-space:nowrap;padding-top:2px;}
+.bd-correct{color:var(--green);}
+.bd-wrong{color:var(--red);}
+
+/* HP logo footer */
+.hp-footer{text-align:center;padding:24px 16px;font-size:12px;color:var(--muted);}
+.hp-logo-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;}
+.hp-logo-row svg{width:32px;height:32px;}
+
+/* ── Util ── */
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+<div class="kente"></div>
+
+<!-- ═══════════ PASSWORD SCREEN ═══════════ -->
+<div class="screen" id="passwordScreen">
+  <div class="pw-bg-shape pw-bg1"></div>
+  <div class="pw-bg-shape pw-bg2"></div>
+  <div class="pw-logo">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="60" r="36" fill="#008080" opacity=".9"/>
+      <ellipse cx="50" cy="60" rx="20" ry="36" fill="none" stroke="white" stroke-width="2" opacity=".5"/>
+      <line x1="14" y1="60" x2="86" y2="60" stroke="white" stroke-width="2" opacity=".5"/>
+      <ellipse cx="50" cy="60" rx="36" ry="13" fill="none" stroke="white" stroke-width="2" opacity=".5"/>
+      <rect x="30" y="21" width="40" height="8" rx="2" fill="rgba(255,255,255,.9)"/>
+      <polygon points="50,10 22,24 50,28 78,24" fill="rgba(255,255,255,.95)"/>
+      <line x1="78" y1="24" x2="82" y2="36" stroke="rgba(255,255,255,.9)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="82" cy="38" r="5" fill="#f4a623"/>
+      <circle cx="70" cy="75" r="14" fill="#f4a623"/>
+      <polyline points="63,75 68,81 78,68" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="pw-card">
+    <div class="pw-course">BGEC103 · Business Communication</div>
+    <div class="pw-title">Week 3 Examination</div>
+    <div class="pw-sub">Organisational Communication<br>Enter your exam password to continue</div>
+    <div class="pw-input-wrap">
+      <input type="password" class="pw-input" id="pwInput" placeholder="Enter password…" onkeydown="if(event.key==='Enter')checkPassword()">
+      <span class="pw-eye" id="pwEye" onclick="togglePwEye()">👁</span>
+    </div>
+    <div class="pw-error" id="pwError">Incorrect password. Please try again.</div>
+    <button class="pw-btn" onclick="checkPassword()">🔓 Unlock Exam</button>
+    <div class="pw-attempts">Attempts remaining: <span id="attemptsLeft">3</span></div>
+  </div>
+  <div style="margin-top:20px;font-size:11px;color:rgba(255,255,255,.3);letter-spacing:1px;">
+    Powered by HangOut Publications · UPSA
+  </div>
+</div>
+
+<!-- ═══════════ LOCKED SCREEN ═══════════ -->
+<div class="screen" id="lockedScreen">
+  <div class="locked-icon">🔒</div>
+  <div class="locked-title">Exam Access Locked</div>
+  <div class="locked-sub">You have used all your password attempts. Please contact your lecturer to regain access.<br><br>
+    <a href="https://wa.me/233531548864" target="_blank" style="color:#f87171;font-weight:700;">📱 WhatsApp Lecturer</a>
+  </div>
+</div>
+
+<!-- ═══════════ REGISTER SCREEN ═══════════ -->
+<div class="screen" id="registerScreen">
+  <div class="reg-card">
+    <div class="reg-header">
+      <div class="reg-logo">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="60" r="36" fill="#008080" opacity=".9"/>
+          <ellipse cx="50" cy="60" rx="20" ry="36" fill="none" stroke="white" stroke-width="1.5" opacity=".5"/>
+          <line x1="14" y1="60" x2="86" y2="60" stroke="white" stroke-width="1.5" opacity=".5"/>
+          <ellipse cx="50" cy="60" rx="36" ry="13" fill="none" stroke="white" stroke-width="1.5" opacity=".5"/>
+          <rect x="30" y="21" width="40" height="8" rx="2" fill="#1a1a2e"/>
+          <polygon points="50,10 22,24 50,28 78,24" fill="#2d2d5e"/>
+          <circle cx="82" cy="38" r="4" fill="#f4a623"/>
+          <circle cx="70" cy="75" r="14" fill="#f4a623"/>
+          <polyline points="63,75 68,81 78,68" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="reg-title">Student Registration</div>
+      <div class="reg-sub">BGEC103 Business Communication – Week 3<br>Organisational Communication</div>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Full Name</div>
+      <input type="text" class="field-input" id="regName" placeholder="Enter your full name">
+    </div>
+    <div class="field-group">
+      <div class="field-label">Student ID</div>
+      <input type="text" class="field-input" id="regId" placeholder="e.g. PS/UPR/22/0001">
+    </div>
+    <div class="field-group">
+      <div class="field-label">University</div>
+      <select class="field-select" id="regUni" onchange="loadProgrammes()">
+        <option value="">-- Select University --</option>
+        <option value="UPSA">University of Professional Studies, Accra (UPSA)</option>
+        <option value="UG">University of Ghana (UG)</option>
+        <option value="KNUST">Kwame Nkrumah University of Science and Technology (KNUST)</option>
+        <option value="UCC">University of Cape Coast (UCC)</option>
+        <option value="ATU">Accra Technical University (ATU)</option>
+        <option value="UDS">University for Development Studies (UDS)</option>
+        <option value="UEW">University of Education, Winneba (UEW)</option>
+        <option value="UHAS">University of Health and Allied Sciences (UHAS)</option>
+        <option value="UMaT">University of Mines and Technology (UMaT)</option>
+        <option value="GCTU">Ghana Communication Technology University (GCTU)</option>
+        <option value="Ashesi">Ashesi University</option>
+        <option value="Central">Central University</option>
+        <option value="Valley">Valley View University</option>
+        <option value="Catholic">Catholic University College of Ghana</option>
+        <option value="SD">SD Dombo University of Business and Integrated Development Studies</option>
+        <option value="AUCC">African University College of Communications (AUCC)</option>
+        <option value="GIJ">Ghana Institute of Journalism (GIJ)</option>
+        <option value="GIMPA">Ghana Institute of Management and Public Administration (GIMPA)</option>
+        <option value="other">Other University</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Programme</div>
+      <select class="field-select" id="regProg">
+        <option value="">-- Select University First --</option>
+      </select>
+    </div>
+    <button class="start-btn" onclick="startExam()">📝 Begin Examination →</button>
+  </div>
+</div>
+
+<!-- ═══════════ EXAM SCREEN ═══════════ -->
+<div class="screen" id="examScreen">
+  <div class="exam-header">
+    <div class="exam-header-inner">
+      <div class="exam-logo-wrap">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="60" r="36" fill="#008080" opacity=".9"/>
+          <ellipse cx="50" cy="60" rx="20" ry="36" fill="none" stroke="white" stroke-width="1.5" opacity=".5"/>
+          <line x1="14" y1="60" x2="86" y2="60" stroke="white" stroke-width="1.5" opacity=".5"/>
+          <ellipse cx="50" cy="60" rx="36" ry="13" fill="none" stroke="white" stroke-width="1.5" opacity=".5"/>
+          <rect x="30" y="21" width="40" height="8" rx="2" fill="#1a1a2e"/>
+          <polygon points="50,10 22,24 50,28 78,24" fill="#2d2d5e"/>
+          <circle cx="82" cy="38" r="4" fill="#f4a623"/>
+          <circle cx="70" cy="75" r="14" fill="#f4a623"/>
+          <polyline points="63,75 68,81 78,68" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="exam-brand">
+          <div class="name"><span class="brand-t">Hang</span><span class="brand-o">Out</span></div>
+          <div class="course-tag">BGEC103 · Week 3</div>
+        </div>
+      </div>
+      <div class="timer-block">
+        <div>
+          <div class="timer-label">Time Left</div>
+          <div class="timer-value" id="timerDisplay">60:00</div>
+          <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:100%"></div></div>
+        </div>
+      </div>
+      <button class="submit-btn-header" onclick="openConfirmSubmit()">Submit Exam ✓</button>
+    </div>
+  </div>
+
+  <div class="exam-body">
+    <div class="student-banner">
+      <div>
+        <div class="student-info-name" id="bannerName">—</div>
+        <div class="student-info-sub" id="bannerSub">—</div>
+      </div>
+      <div class="exam-progress-text" id="examProgress">0 / 43 answered</div>
+    </div>
+    <div id="examContent"></div>
+    <div style="text-align:center;margin-top:32px;">
+      <button class="submit-btn-header" style="padding:14px 40px;font-size:15px;" onclick="openConfirmSubmit()">
+        ✅ Submit Examination
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ RESULT SCREEN ═══════════ -->
+<div class="screen" id="resultScreen">
+  <div class="kente"></div>
+  <div class="result-body" id="resultBody"></div>
+</div>
+
+<!-- ═══════════ MOTIVATIONAL MODAL ═══════════ -->
+<div class="modal-overlay" id="motivModal">
+  <div class="motiv-modal">
+    <div class="motiv-top">
+      <span class="motiv-icon" id="motivIcon">🌟</span>
+      <div class="motiv-tribe" id="motivTribe">Akan Proverb</div>
+      <div class="motiv-title" id="motivTitle">You Are Doing Great!</div>
+      <div class="motiv-proverb" id="motivProverb">"Onipa na ohia onipa"</div>
+      <div class="motiv-translation" id="motivTranslation">A person needs another person</div>
+    </div>
+    <div class="motiv-bottom">
+      <div class="motiv-paused-badge">⏸ Timer Paused</div>
+      <div class="motiv-msg" id="motivMsg">Keep going! Every question you answer brings you closer to your grade.</div>
+      <button class="motiv-resume-btn" onclick="resumeExam()">▶ Resume Exam</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONFIRM MODAL ═══════════ -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="confirm-modal">
+    <div class="confirm-icon">📋</div>
+    <div class="confirm-title">Submit Examination?</div>
+    <div class="confirm-text" id="confirmText">Are you sure you want to submit your exam?</div>
+    <div class="confirm-btns">
+      <button class="btn-cancel" onclick="document.getElementById('confirmModal').classList.remove('show')">Cancel</button>
+      <button class="btn-confirm" onclick="confirmSubmit()">Yes, Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  PASSWORDS  (3 each, 3 attempts per password)
+// ══════════════════════════════════════════════════════════════
+// Passwords — 3 attempts per SESSION (sessionStorage resets on tab close)
+const PASSWORDS = ['Hang', 'BGEC1', 'BusCom'];
+const SESSION_WRONG_KEY = 'bgec103_wrong';
+const SESSION_LOCK_KEY  = 'bgec103_locked';
+
+// ══════════════════════════════════════════════════════════════
+//  UNIVERSITY PROGRAMMES
+// ══════════════════════════════════════════════════════════════
+const UNI_PROGRAMMES = {
+  UPSA:[
+    'BSc Data Science and Analytics','Bachelor of Laws (LLB)',
+    'BA Communication Studies','BSc Logistics and Transport Management',
+    'BA Public Relations Management','BSc Accounting',
+    'BSc Accounting and Finance','BSc Business Economics',
+    'BSc Actuarial Science','BSc Banking and Finance',
+    'Bachelor of Business Administration','BSc Information Technology',
+    'BSc Applied Marketing','BSc Real Estate Management and Finance',
+    'Diploma in Accounting','Diploma in Marketing','Diploma in Management',
+    'Diploma in Public Relations','Diploma in Information Technology Management'
+  ],
+  UG:[
+    'BA Economics','BSc Administration','BA Sociology','BA Political Science',
+    'BSc Computer Science','BSc Statistics','BA English','BA History',
+    'BSc Agriculture','BA Geography','LLB Law','BSc Nursing',
+    'MB ChB (Medicine)','BSc Pharmacy','BA Psychology','BSc Actuarial Science',
+    'BA Communication Studies','BSc Information Studies','BA Linguistics'
+  ],
+  KNUST:[
+    'BSc Computer Science','BSc Electrical Engineering','BSc Civil Engineering',
+    'BSc Mechanical Engineering','BSc Architecture','BSc Business Administration',
+    'BSc Accounting','BSc Biochemistry','MB ChB (Medicine)','BSc Pharmacy',
+    'BSc Agriculture','BFA Fine Art','BSc Telecommunications Engineering',
+    'BSc Chemical Engineering','BSc Aerospace Engineering','BSc Statistics',
+    'BSc Mathematics','BA Publishing Studies'
+  ],
+  UCC:[
+    'BA Education','BSc Education','BA English','BSc Economics','BSc Accounting',
+    'BSc Business Administration','BSc Computer Science','BSc Nursing',
+    'BA Communication Studies','BSc Agriculture','BA Political Science',
+    'BA History','BSc Statistics','BSc Mathematics','BA French','BA Sociology'
+  ],
+  ATU:[
+    'BTech Computer Science','BTech Electrical Engineering','BTech Civil Engineering',
+    'BTech Mechanical Engineering','BTech Accountancy','BTech Marketing',
+    'BTech Hospitality Management','BTech Fashion Design','BTech Printing Technology',
+    'HND Computer Science','HND Accountancy','HND Marketing','HND Secretaryship and Management Studies'
+  ],
+  UDS:[
+    'BSc Agriculture','BSc Nursing','BA Development Planning','BSc Integrated Development Studies',
+    'BSc Computer Science','BSc Business Administration','BSc Statistics','BA Sociology',
+    'BSc Fisheries','MB ChB (Medicine)','BSc Agricultural Extension'
+  ],
+  UEW:[
+    'BA Basic Education','BSc Science Education','BA Social Studies Education',
+    'BA French Education','BA English Education','BSc ICT Education',
+    'BA Geography Education','BSc Mathematics Education','BA History Education',
+    'BSc Physical Education','BA Music Education'
+  ],
+  UHAS:[
+    'BSc Nursing','BSc Midwifery','BSc Public Health','BSc Pharmacy',
+    'BSc Medical Laboratory Science','BSc Physiotherapy','BSc Dietetics',
+    'BSc Environmental Health','BSc Radiography','BSc Physician Assistantship'
+  ],
+  UMaT:[
+    'BSc Mining Engineering','BSc Minerals Engineering','BSc Geomatic Engineering',
+    'BSc Computer Science and Engineering','BSc Electrical and Electronic Engineering',
+    'BSc Mechanical Engineering','BSc Environmental and Safety Engineering'
+  ],
+  GCTU:[
+    'BSc Telecommunications Engineering','BSc Computer Engineering',
+    'BSc Information Technology','BSc Mobile Computing','BSc Cybersecurity',
+    'BSc Computer Science','HND Computer Science','HND Telecommunication Engineering'
+  ],
+  Ashesi:['BSc Computer Science','BSc Business Administration','BSc Management Information Systems','BSc Electrical and Electronic Engineering','BA Liberal Arts'],
+  Central:['BSc Economics','BSc Accounting','BSc Business Administration','BA Theology','LLB Law','BSc Nursing','BSc Computer Science','BA Communication Studies'],
+  Valley:['BSc Public Health','BSc Nursing','BSc Business Administration','BA Theology','BSc Computer Science','BSc Accounting','BSc Mathematics'],
+  Catholic:['BSc Business Administration','BA Development Studies','BSc Information Technology','BA Religious Studies','BSc Accounting','BSc Nursing'],
+  SD:['BSc Business Administration','BSc Integrated Development Studies','BSc Agricultural Extension','BSc Social Work','BA Development Planning'],
+  AUCC:['BA Communication','BSc Computer Science','BSc Nursing','BSc Business Administration'],
+  GIJ:['BA Journalism','BA Public Relations','BA Advertising','BA Information Studies','BA Photojournalism'],
+  GIMPA:['MBA','MPA','BSc Business Administration','BSc Public Administration','LLM','BSc Governance and Leadership'],
+  other:['Other / Not listed']
+};
+
+// ══════════════════════════════════════════════════════════════
+//  MCQ QUESTIONS (25 from PDF)
+// ══════════════════════════════════════════════════════════════
+const MCQ_QUESTIONS = [
+  {q:"One of the following is an advantage of oral communication.",opts:["Confidentiality","Easy to keep oral record","There is more time for planning","It is not easily forgotten"],ans:0},
+  {q:"How do you call the information flowing from management to the lower structure of an organization?",opts:["Horizontal Communication","Downward Communication","Parallel Communication","Upward Communication"],ans:1},
+  {q:"How do you refer to the communication that flows from the lower structure to upper structure of an organization?",opts:["Top-level Communication","Horizontal communication","Upward Communication","Diagonal Communication"],ans:2},
+  {q:"_______ refers to communication through officially designated channels of message flow between organizational positions.",opts:["Direct communication","Indirect communication","Formal communication","Informal communication"],ans:2},
+  {q:"Which of the following is a good example of horizontal communication in an organization?",opts:["Secretary writes a letter to her boss","Finance manager discusses the financial statement with the CEO","A HR manager advises his subordinates at work","Departmental heads of Public Relations and Marketing meet for discussion"],ans:3},
+  {q:"Upward and downward communication is a type of:",opts:["diagonal communication","horizontal communication","vertical communication","external communication"],ans:2},
+  {q:"Which of the following messages is usually reflected in a downward communication?",opts:["job instructions","grapevine","briefing","subordinate perception"],ans:0},
+  {q:"_______ refers to the intentional distortion of information to make it appear favourable to the recipient.",opts:["Fitting","Filtering","Perception","Stereotyping"],ans:1},
+  {q:"Communication between and among members of a team who meet for a common purpose is referred to as:",opts:["Interpersonal communication","Small group communication","Mass communication","Intrapersonal communication"],ans:1},
+  {q:"The form of communication in an organization that does not follow the reporting line or the chain of command is known as:",opts:["Horizontal","Vertical","Informal","Formal"],ans:2},
+  {q:"An example of downward communication is when:",opts:["the boss talks to his colleague in the field of endeavor","a secretary suggests to her superior","a subordinate takes instruction from his superior","a superior takes a complaint from a subordinate"],ans:2},
+  {q:"Horizontal communication in an organization can take place:",opts:["among staff in one department","across departments","among heads of department","all of the above"],ans:3},
+  {q:"Types of organizational communication include the following EXCEPT:",opts:["grapevine communication","informal communication","downward communication","formal communication"],ans:0},
+  {q:"All of the following are examples of one-way communication EXCEPT:",opts:["Telephone conversations","Press releases","Text books","Newspapers"],ans:0},
+  {q:"Which of the following is NOT an element of internal communication?",opts:["co-workers","subordinates","superiors","customers"],ans:3},
+  {q:"A conversation between a boss and a subordinate about an upcoming work event is an example of:",opts:["informal oral communication","formal oral communication","verbal communication","Semantic noise"],ans:1},
+  {q:"Communication among a team made up of an IT director, a Monitoring Coordinator and a Relationship Officer of the same organization is an example of:",opts:["diagonal communication","vertical communication","horizontal communication","upward communication"],ans:0},
+  {q:"Upward communication flow can take the following EXCEPT:",opts:["feedback","questions to clarify policies","performance on job-related problems","orders"],ans:3},
+  {q:"In a large corporation, a manager from the marketing department directly communicates with a production team member about a new product launch. This exemplifies diagonal communication primarily because:",opts:["It follows the established hierarchical chain of command","It involves communication between individuals at the same hierarchical level","It involves communication between individuals from different departments","It exclusively involves upward communication"],ans:2},
+  {q:"How does diagonal communication contribute to organizational innovation?",opts:["By reinforcing existing hierarchical structures","By fostering collaboration and knowledge sharing across departments","By limiting access to information among lower-level employees","By strictly adhering to established communication protocols"],ans:1},
+  {q:"Which of the following is a potential advantage of grapevine communication in organizations?",opts:["Accurate and reliable information transmission","Enhanced organizational transparency","Increased employee morale and job satisfaction","Rapid dissemination of information across the organization"],ans:3},
+  {q:"Which of the following is the more accurate form for technical and most diplomatic communication?",opts:["Verbal communication","Non-verbal","Oral","Written"],ans:3},
+  {q:"Which of the following is an external audience of an organization?",opts:["superior officers","subordinates","colleagues","stakeholders"],ans:3},
+  {q:"Placement of a purchase order to a supplier is an example of _______ communication.",opts:["Vertical communication","External communication","Informal communication","Horizontal communication"],ans:1},
+  {q:"Why is it important for a business report to be objective and impartial in its presentation of facts?",opts:["To increase the length of the report","To enhance the credibility and reliability of the report","To entertain the reader with personal anecdotes","To persuade the reader to take a specific action"],ans:1}
+];
+
+// ══════════════════════════════════════════════════════════════
+//  THEORY QUESTIONS (9 from PDF + fill-in-the-blanks adapted)
+// ══════════════════════════════════════════════════════════════
+const THEORY_QUESTIONS = [
+  {q:"Explain FOUR of the 7Cs in business communication. For each, provide a brief definition and an example of how it applies in an organisational setting.", voice:true, marks:8},
+  {q:"Write short notes on Informal Communication (the Grapevine) in an organisation. Discuss its characteristics, TWO advantages, and TWO disadvantages.", voice:true, marks:8},
+  {q:"What is organisational communication? Explain noise as a barrier in communication, identifying THREE types of noise with examples.", voice:false, marks:8},
+  {q:"What is a Memorandum (Memo)? Outline its component features and explain TWO key differences between a memo and a business letter.", voice:false, marks:8},
+  {q:"Give FOUR reasons why organisational communication is important to a business organisation. Support each reason with a practical example.", voice:false, marks:8},
+  {q:"State and explain the main barriers to communication in an organisation, and suggest practical strategies to overcome any THREE of them.", voice:false, marks:10},
+  {q:"Describe the TWO main approaches to writing business letters. When would you use each approach? Give an example of a business situation for each.", voice:false, marks:8},
+  {q:"As a marketing officer, discuss FOUR ways you can achieve success in persuasive communication. Support your answers with reasons.", voice:false, marks:8},
+  {q:"Briefly explain the meeting terminologies: (i) Motion  (ii) Resolution  (iii) Amendment  (iv) Chairman's Agenda. Then name the TWO most important officers in charge of a meeting and the roles they play.", voice:false, marks:10},
+];
+
+// ══════════════════════════════════════════════════════════════
+//  GHANAIAN MOTIVATIONAL POPUPS (tribal proverbs - every 25 min)
+// ══════════════════════════════════════════════════════════════
+const MOTIV_POPUPS = [
+  {
+    icon:'🌟', tribe:'Akan (Twi) Proverb',
+    title:'You Are Stronger Than You Think',
+    proverb:'"Onipa na ohia onipa"',
+    translation:'A person needs another person — but today, you stand strong!',
+    msg:'You have shown up, you have prepared — now trust your knowledge. Halfway through, keep going!'
+  },
+  {
+    icon:'🦅', tribe:'Ewe Proverb',
+    title:'Press On With Courage',
+    proverb:'"Ame megble ame o"',
+    translation:'A person does not abandon a person',
+    msg:'Do not abandon your efforts now. You started this exam because you can finish it. Every answer counts!'
+  },
+  {
+    icon:'🌿', tribe:'Dagbani (Northern Ghana) Proverb',
+    title:'Patience Brings Reward',
+    proverb:'"Lɔŋ mali kuri ka ni sabi"',
+    translation:'Work done with patience gives sweet results',
+    msg:'Take each question one at a time. Read carefully, think clearly, and write your best answer!'
+  },
+  {
+    icon:'🐘', tribe:'Ga Proverb',
+    title:'Persistence Is Your Power',
+    proverb:'"Nii ataa tsɔɔ mli"',
+    translation:'The persistent one wins in the end',
+    msg:'You are in the final stretch! Give every remaining question your full attention. Victory belongs to those who persist!'
+  },
+  {
+    icon:'🌺', tribe:'Fante Proverb',
+    title:'Your Effort Will Not Be Wasted',
+    proverb:'"Adwuma pa na ema wo nyansa ba"',
+    translation:'Good work brings wisdom and reward',
+    msg:'Every word you write today is building your future. HangOut Publications believes in you — finish strong!'
+  },
+  {
+    icon:'🦁', tribe:'Ashanti (Akan) Wisdom',
+    title:'A Lion Does Not Give Up',
+    proverb:'"Okoto nwo anoma"',
+    translation:'A crab does not give birth to a bird — you are built for this!',
+    msg:'You belong in this exam room. Your preparation brought you here. Now let your knowledge shine!'
+  }
+];
+
+// ══════════════════════════════════════════════════════════════
+//  GRADE MESSAGES
+// ══════════════════════════════════════════════════════════════
+const GRADE_MESSAGES = {
+  A:{quote:"Excellence is not a destination but a continuous journey. You have shown the way — now keep blazing the trail!", tips:["Review your answers regularly to maintain sharpness","Teach concepts to peers — explaining deepens your own understanding","Start building a portfolio of model answers for future exams","Read beyond the slides — explore communication textbooks","Join or start a study group to sustain your momentum"]},
+  B:{quote:"Good is the foundation — great is the building. You are on your way up. One more push!",tips:["Identify the specific areas where you lost marks and revisit them","Practice timed past questions every week","Create summary flash cards for each communication type","Review the 7Cs with real-world examples","Attend all lectures and take detailed notes"]},
+  C:{quote:"Every master was once a student who refused to quit. Your journey to the top starts right now.",tips:["Re-read Week 3 lecture slides and underline key definitions","Practise writing answers to past theory questions under time pressure","Memorise the types of organisational communication with examples","Form a study partner arrangement for weekly revision","Visit your lecturer during office hours for extra guidance"]},
+  D:{quote:"A stumble is not a fall. Rise up, face your books, and show this subject who is in charge!",tips:["Start studying earlier — don't wait for exam week","Break topics into small daily study goals","Write out definitions by hand — it improves memory retention","Attempt all questions even if unsure — partial marks count","Speak to HangOut Publications for personalised study support via WhatsApp"]},
+  F:{quote:"This result is not your destination — it is your starting point. Ghana's greatest achievers all faced setbacks. Yours is just the beginning.",tips:["Immediately schedule a revision session with your lecturer","Go back to the basics: re-read all Week 1–3 materials","Write out every definition at least five times to commit to memory","Use the WhatsApp study support from HangOut Publications","Create a strict daily study timetable and stick to it"]}
+};
+
+// ══════════════════════════════════════════════════════════════
+//  GLOBAL STATE
+// ══════════════════════════════════════════════════════════════
+let studentName='', studentId='', studentUni='', studentProg='';
+let timeLeft = 60*60; // 60 minutes
+const totalTime = 60*60;
+let timerInterval = null;
+let popupInterval = null;
+let popupIndex = 0;
+let timerPaused = false;
+
+// Voice recording state
+let recognitionObjs  = {};
+let mediaRecordersMap = {};
+let audioChunksMap   = {};
+let audioBlobsMap    = {};
+let audioURLsMap     = {};
+let micStreamsMap     = {};
+
+// ══════════════════════════════════════════════════════════════
+//  SCREEN MANAGEMENT
+// ══════════════════════════════════════════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  PASSWORD
+// ══════════════════════════════════════════════════════════════
+function togglePwEye(){
+  const inp = document.getElementById('pwInput');
+  const eye = document.getElementById('pwEye');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  eye.textContent = inp.type === 'password' ? '👁' : '🙈';
+}
+
+function checkPassword(){
+  // Check if locked THIS session
+  if(sessionStorage.getItem(SESSION_LOCK_KEY)==='1'){ showScreen('lockedScreen'); return; }
+
+  const val   = document.getElementById('pwInput').value.trim();
+  const err   = document.getElementById('pwError');
+  const attEl = document.getElementById('attemptsLeft');
+  err.style.display = 'none';
+
+  // Correct password?
+  if(PASSWORDS.includes(val)){
+    showScreen('registerScreen');
+    return;
+  }
+
+  // Wrong — count this session's wrong guesses
+  const wrong = parseInt(sessionStorage.getItem(SESSION_WRONG_KEY)||'0') + 1;
+  sessionStorage.setItem(SESSION_WRONG_KEY, wrong);
+  const remaining = Math.max(0, 3 - wrong);
+  attEl.textContent = remaining;
+
+  if(remaining <= 0){
+    sessionStorage.setItem(SESSION_LOCK_KEY,'1');
+    showScreen('lockedScreen');
+    return;
+  }
+
+  err.textContent = `Incorrect password. ${remaining} attempt(s) remaining.`;
+  err.style.display = 'block';
+  document.getElementById('pwInput').value = '';
+  document.getElementById('pwInput').focus();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  PROGRAMMES LOADER
+// ══════════════════════════════════════════════════════════════
+function loadProgrammes(){
+  const uni = document.getElementById('regUni').value;
+  const sel = document.getElementById('regProg');
+  sel.innerHTML = '<option value="">-- Select Programme --</option>';
+  if(UNI_PROGRAMMES[uni]){
+    UNI_PROGRAMMES[uni].forEach(p=>{
+      const o = document.createElement('option');
+      o.value = p; o.textContent = p;
+      sel.appendChild(o);
+    });
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  START EXAM
+// ══════════════════════════════════════════════════════════════
+function startExam(){
+  studentName = document.getElementById('regName').value.trim();
+  studentId   = document.getElementById('regId').value.trim();
+  studentUni  = document.getElementById('regUni').options[document.getElementById('regUni').selectedIndex]?.text || '';
+  studentProg = document.getElementById('regProg').value;
+
+  if(!studentName){ alert('Please enter your full name.'); return; }
+  if(!studentId)  { alert('Please enter your Student ID.'); return; }
+  if(!document.getElementById('regUni').value){ alert('Please select your university.'); return; }
+  if(!studentProg){ alert('Please select your programme.'); return; }
+
+  buildExam();
+  showScreen('examScreen');
+  document.getElementById('bannerName').textContent = studentName;
+  document.getElementById('bannerSub').textContent  = studentId + ' · ' + studentProg;
+  startTimer();
+  schedulePopups();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  BUILD EXAM HTML
+// ══════════════════════════════════════════════════════════════
+function buildExam(){
+  let html = '';
+
+  // SECTION A
+  html += `<div class="section-header">
+    <h2>📘 Section A: Multiple Choice Questions</h2>
+    <p>Choose the best answer for each question. (25 questions · 1 mark each)</p>
+  </div>`;
+
+  MCQ_QUESTIONS.forEach((q,i)=>{
+    html += `<div class="mcq-card" id="mcq_card_${i}">
+      <div class="mcq-card-top">
+        <div class="mcq-num">Question ${i+1} of 25</div>
+        <div class="mcq-q">${q.q}</div>
+      </div>
+      <div class="mcq-opts">
+        ${q.opts.map((opt,j)=>`
+          <label class="mcq-opt" id="mcq_opt_${i}_${j}" onclick="selectMCQ(${i},${j})">
+            <input type="radio" name="mcq_${i}" value="${j}">
+            <div class="mcq-opt-dot" id="mcq_dot_${i}_${j}"></div>
+            <div class="mcq-opt-text">${String.fromCharCode(65+j)}. ${opt}</div>
+          </label>`).join('')}
+      </div>
+    </div>`;
+  });
+
+  // SECTION B
+  html += `<div class="section-header" style="margin-top:40px;">
+    <h2>📝 Section B: Theory & Essay Questions</h2>
+    <p>Answer ALL questions. Write clearly and support with examples. (${THEORY_QUESTIONS.reduce((a,q)=>a+q.marks,0)} marks)</p>
+  </div>`;
+
+  THEORY_QUESTIONS.forEach((q,i)=>{
+    const voiceHTML = q.voice ? `
+      <div class="voice-row">
+        <button class="voice-btn" id="voiceBtn_${i}" onclick="toggleVoice(${i})">
+          🎙️ <span id="voiceBtnText_${i}">Record Answer</span>
+        </button>
+        <span class="voice-status" id="voiceStatus_${i}"></span>
+      </div>
+      <div id="audioPreview_${i}"></div>` : '';
+
+    html += `<div class="theory-card" id="theory_card_${i}">
+      <div class="theory-num">Question ${i+26} — ${q.marks} Marks${q.voice?' 🎙️':''}</div>
+      <div class="theory-q">${q.q}</div>
+      <textarea class="theory-ta" id="theory_${i}" placeholder="Write your answer here…" oninput="onTheoryChange(${i})"></textarea>
+      ${voiceHTML}
+    </div>`;
+  });
+
+  document.getElementById('examContent').innerHTML = html;
+  updateProgress();
+}
+
+function selectMCQ(qIdx, optIdx){
+  document.querySelectorAll(`label[id^="mcq_opt_${qIdx}_"]`).forEach(l=>l.classList.remove('selected'));
+  document.getElementById(`mcq_opt_${qIdx}_${optIdx}`).classList.add('selected');
+  document.getElementById(`mcq_card_${qIdx}`).classList.add('answered');
+  document.getElementById(`mcq_card_${qIdx}`).classList.remove('required-alert');
+  document.querySelector(`input[name="mcq_${qIdx}"][value="${optIdx}"]`).checked = true;
+  updateProgress();
+}
+
+function onTheoryChange(i){
+  const ta = document.getElementById(`theory_${i}`);
+  const card = document.getElementById(`theory_card_${i}`);
+  if(ta.value.trim()){ card.classList.add('answered'); }
+}
+
+function updateProgress(){
+  let answered = 0;
+  MCQ_QUESTIONS.forEach((_,i)=>{ if(document.querySelector(`input[name="mcq_${i}"]:checked`)) answered++; });
+  THEORY_QUESTIONS.forEach((_,i)=>{ const t=document.getElementById(`theory_${i}`); if(t&&t.value.trim()) answered++; });
+  const total = MCQ_QUESTIONS.length + THEORY_QUESTIONS.length;
+  document.getElementById('examProgress').textContent = answered + ' / ' + total + ' answered';
+}
+
+// ══════════════════════════════════════════════════════════════
+//  TIMER
+// ══════════════════════════════════════════════════════════════
+function startTimer(){
+  timerInterval = setInterval(()=>{
+    if(timerPaused) return;
+    timeLeft--;
+    const mins = Math.floor(timeLeft/60);
+    const secs = timeLeft%60;
+    const disp = document.getElementById('timerDisplay');
+    disp.textContent = String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0');
+    const pct = (timeLeft/totalTime)*100;
+    document.getElementById('progressBar').style.width = pct+'%';
+    disp.className = 'timer-value';
+    if(timeLeft<=300) disp.classList.add('warning');
+    if(timeLeft<=60)  disp.classList.add('danger');
+    if(timeLeft<=0){ clearInterval(timerInterval); submitExam(true); }
+  },1000);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  POPUPS every 25 minutes — timer pauses
+// ══════════════════════════════════════════════════════════════
+function schedulePopups(){
+  popupInterval = setInterval(()=>{
+    if(popupIndex < MOTIV_POPUPS.length){
+      showMotivModal(MOTIV_POPUPS[popupIndex]);
+      popupIndex++;
+    }
+  }, 25*60*1000);
+}
+
+function showMotivModal(p){
+  timerPaused = true;
+  document.getElementById('motivIcon').textContent      = p.icon;
+  document.getElementById('motivTribe').textContent     = p.tribe;
+  document.getElementById('motivTitle').textContent     = p.title;
+  document.getElementById('motivProverb').textContent   = p.proverb;
+  document.getElementById('motivTranslation').textContent = p.translation;
+  document.getElementById('motivMsg').textContent       = p.msg;
+  document.getElementById('motivModal').classList.add('show');
+}
+
+function resumeExam(){
+  timerPaused = false;
+  document.getElementById('motivModal').classList.remove('show');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  VOICE RECORDER (speech-to-text + actual audio)
+// ══════════════════════════════════════════════════════════════
+function toggleVoice(i){
+  const btn     = document.getElementById(`voiceBtn_${i}`);
+  const btnText = document.getElementById(`voiceBtnText_${i}`);
+  const status  = document.getElementById(`voiceStatus_${i}`);
+  const ta      = document.getElementById(`theory_${i}`);
+
+  if(recognitionObjs[i]){
+    recognitionObjs[i]._manualStop = true;
+    try{ recognitionObjs[i].stop(); }catch(e){}
+    recognitionObjs[i] = null;
+    if(mediaRecordersMap[i]&&mediaRecordersMap[i].state!=='inactive') mediaRecordersMap[i].stop();
+    if(micStreamsMap[i]){ micStreamsMap[i].getTracks().forEach(t=>t.stop()); micStreamsMap[i]=null; }
+    btn.classList.remove('recording');
+    btnText.textContent = '🎙️ Record Answer';
+    status.textContent = '⏳ Saving audio…';
+    return;
+  }
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ status.innerHTML='⚠️ Use Chrome or Edge for voice recording.'; return; }
+
+  navigator.mediaDevices.getUserMedia({audio:true,video:false})
+    .then(stream=>{
+      micStreamsMap[i] = stream;
+      audioChunksMap[i] = [];
+      const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+        ?'audio/webm;codecs=opus':MediaRecorder.isTypeSupported('audio/webm')?'audio/webm':'audio/ogg';
+      const mr = new MediaRecorder(stream,{mimeType});
+      mediaRecordersMap[i] = mr;
+      mr.ondataavailable = e=>{ if(e.data&&e.data.size>0) audioChunksMap[i].push(e.data); };
+      mr.onstop = ()=>{
+        const blob = new Blob(audioChunksMap[i],{type:mimeType});
+        audioBlobsMap[i] = blob;
+        if(audioURLsMap[i]) URL.revokeObjectURL(audioURLsMap[i]);
+        audioURLsMap[i] = URL.createObjectURL(blob);
+        const old = document.getElementById(`audioPreview_${i}`);
+        if(old) old.innerHTML = `
+          <div style="margin-top:10px;padding:12px;background:#eef9f4;border-radius:10px;border:2px solid #a5d6a7;">
+            <div style="font-size:12px;font-weight:700;color:#1a6b3c;margin-bottom:6px;">🎧 Voice Recording — Q${i+26}:</div>
+            <audio controls src="${audioURLsMap[i]}" style="width:100%;height:40px;border-radius:6px;"></audio>
+            <a href="${audioURLsMap[i]}" download="Q${i+26}_${studentName.replace(/\s+/g,'_')}_voice.webm"
+               style="display:inline-block;margin-top:6px;font-size:11px;color:#1a6b3c;font-weight:700;text-decoration:underline;">⬇️ Download audio</a>
+          </div>`;
+        status.textContent = '✅ Audio saved! Lecturer will hear your voice.';
+      };
+      mr.start(500);
+
+      const rec = new SR();
+      rec.lang='en-US'; rec.continuous=true; rec.interimResults=true; rec._manualStop=false;
+      let baseText=ta.value.trim(), finalChunk='';
+      rec.onstart=()=>{ btn.classList.add('recording'); btnText.textContent='⏹ Stop'; status.textContent='🔴 Recording…'; };
+      rec.onresult=event=>{
+        let interim='';
+        for(let j=0;j<event.results.length;j++){
+          const r=event.results[j];
+          if(r.isFinal) finalChunk+=r[0].transcript+' '; else interim+=r[0].transcript;
+        }
+        const sep=baseText&&(finalChunk||interim)?'\n':'';
+        ta.value=baseText+sep+finalChunk+interim;
+        onTheoryChange(i); ta.scrollTop=ta.scrollHeight;
+      };
+      rec.onerror=e=>{
+        if(e.error==='no-speech'){ status.textContent='🔴 Recording… (speak now)'; return; }
+        status.textContent='⚠️ Error: '+e.error;
+      };
+      rec.onend=()=>{ if(rec._manualStop) return; try{rec.start();}catch(e){} };
+      recognitionObjs[i]=rec;
+      try{rec.start();}catch(e){ status.textContent='⚠️ '+e.message; }
+    })
+    .catch(err=>{ status.innerHTML=err.name==='NotAllowedError'?'🚫 Mic blocked — allow in browser settings.':'⚠️ '+err.message; });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  SUBMIT
+// ══════════════════════════════════════════════════════════════
+function openConfirmSubmit(){
+  let unanswered = 0;
+  MCQ_QUESTIONS.forEach((_,i)=>{ if(!document.querySelector(`input[name="mcq_${i}"]:checked`)) unanswered++; });
+  let txt = 'Are you sure you want to submit your exam?';
+  if(unanswered>0) txt += ` You have ${unanswered} unanswered MCQ question(s).`;
+  document.getElementById('confirmText').textContent = txt;
+  document.getElementById('confirmModal').classList.add('show');
+}
+
+function confirmSubmit(){
+  document.getElementById('confirmModal').classList.remove('show');
+  submitExam(false);
+}
+
+function submitExam(autoSubmit){
+  clearInterval(timerInterval);
+  clearInterval(popupInterval);
+  timerPaused = false;
+
+  Object.values(recognitionObjs).forEach(r=>{ if(r){r._manualStop=true;try{r.stop();}catch(e){}} });
+  Object.values(mediaRecordersMap).forEach(mr=>{ if(mr&&mr.state!=='inactive') try{mr.stop();}catch(e){} });
+  Object.values(micStreamsMap).forEach(s=>{ if(s) s.getTracks().forEach(t=>t.stop()); });
+
+  const timeUsed = totalTime - timeLeft;
+  const timeStr  = Math.floor(timeUsed/60)+'m '+( timeUsed%60)+'s';
+
+  let mcqScore = 0;
+  const breakdown = [];
+  MCQ_QUESTIONS.forEach((q,i)=>{
+    const sel = document.querySelector(`input[name="mcq_${i}"]:checked`);
+    const chosen = sel ? parseInt(sel.value) : -1;
+    const correct = chosen===q.ans;
+    if(correct) mcqScore++;
+    breakdown.push({num:i+1,q:q.q,chosen,correct,
+      chosenText:chosen>=0?q.opts[chosen]:'(No answer)',correctText:q.opts[q.ans]});
+  });
+
+  const theoryAnswers = THEORY_QUESTIONS.map((q,i)=>({
+    q:q.q, marks:q.marks,
+    ans:document.getElementById(`theory_${i}`)?document.getElementById(`theory_${i}`).value.trim():''
+  }));
+
+  const total = MCQ_QUESTIONS.length;
+  const pct   = Math.round((mcqScore/total)*100);
+  let grade   = 'F';
+  if(pct>=80) grade='A'; else if(pct>=70) grade='B'; else if(pct>=60) grade='C'; else if(pct>=50) grade='D';
+
+  showResults({mcqScore,total,pct,grade,timeStr,breakdown,theoryAnswers,autoSubmit});
+}
+
+// ══════════════════════════════════════════════════════════════
+//  RESULTS PAGE
+// ══════════════════════════════════════════════════════════════
+function showResults({mcqScore,total,pct,grade,timeStr,breakdown,theoryAnswers,autoSubmit}){
+  showScreen('resultScreen');
+  const gm   = GRADE_MESSAGES[grade]||GRADE_MESSAGES['F'];
+  const wrongOnes = breakdown.filter(b=>!b.correct).map(b=>`Q${b.num}`).join(', ')||'None';
+  const tipsHTML  = gm.tips.map(t=>`<div class="tip-item">${t}</div>`).join('');
+  const bdHTML    = breakdown.map(b=>`
+    <div class="bd-item">
+      <div class="bd-num">${b.num}.</div>
+      <div class="bd-q">${b.q.length>90?b.q.substr(0,90)+'…':b.q}</div>
+      <div class="bd-ans ${b.correct?'bd-correct':'bd-wrong'}">${b.correct?'✓':('✗ →'+b.correctText.substr(0,30))}</div>
+    </div>`).join('');
+
+  const waMsg = encodeURIComponent(
+    `📋 BGEC103 EXAM RESULT – Week 3\n──────────────────\n`+
+    `👤 Name: ${studentName}\n🆔 ID: ${studentId}\n🏫 Uni: ${studentUni}\n📚 Programme: ${studentProg}\n──────────────────\n`+
+    `✅ MCQ: ${mcqScore}/${total} (${pct}%)\n🏆 Grade: ${grade}\n⏱ Time: ${timeStr}\n──────────────────\n`+
+    `❌ Wrong: ${wrongOnes}\n──────────────────\nPowered by HangOut Publications`
+  );
+  const mailBody = encodeURIComponent(
+    `BGEC103 Exam Result – Week 3\n\nName: ${studentName}\nID: ${studentId}\nUniversity: ${studentUni}\nProgramme: ${studentProg}\n\nMCQ Score: ${mcqScore}/${total} (${pct}%)\nGrade: ${grade}\nTime Used: ${timeStr}\nWrong Questions: ${wrongOnes}\n\nPowered by HangOut Publications`
+  );
+
+  const logoSVG = `<svg viewBox="0 0 100 100" width="32" height="32">
+    <circle cx="50" cy="60" r="36" fill="#008080" opacity=".9"/>
+    <ellipse cx="50" cy="60" rx="20" ry="36" fill="none" stroke="white" stroke-width="1.5" opacity=".5"/>
+    <line x1="14" y1="60" x2="86" y2="60" stroke="white" stroke-width="1.5" opacity=".5"/>
+    <ellipse cx="50" cy="60" rx="36" ry="13" fill="none" stroke="white" stroke-width="1.5" opacity=".5"/>
+    <rect x="30" y="21" width="40" height="8" rx="2" fill="#1a1a2e"/>
+    <polygon points="50,10 22,24 50,28 78,24" fill="#2d2d5e"/>
+    <circle cx="82" cy="38" r="4" fill="#f4a623"/>
+    <circle cx="70" cy="75" r="14" fill="#f4a623"/>
+    <polyline points="63,75 68,81 78,68" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+
+  document.getElementById('resultBody').innerHTML = `
+    <div class="score-card">
+      <div class="score-card-top">
+        <div class="result-name">${studentName}</div>
+        <div class="result-meta">${studentId} · ${studentProg}</div>
+        <div class="grade-badge grade-${grade}">${grade}</div>
+        <div class="score-text">${mcqScore} / ${total}</div>
+        <div class="score-sub">${pct}% MCQ${autoSubmit?' · Auto-submitted (time expired)':''}</div>
+        <div class="stats-row">
+          <div class="stat-chip"><div class="sv">${mcqScore}</div><div class="sl">Correct</div></div>
+          <div class="stat-chip"><div class="sv">${total-mcqScore}</div><div class="sl">Wrong</div></div>
+          <div class="stat-chip"><div class="sv">${timeStr}</div><div class="sl">Time Used</div></div>
+          <div class="stat-chip"><div class="sv">${grade}</div><div class="sl">Grade</div></div>
+        </div>
+      </div>
+      <div class="score-card-bottom">
+        <div class="motiv-box">
+          <div class="motiv-quote">"${gm.quote}"</div>
+          <div class="motiv-credit">— HangOut Publications</div>
+        </div>
+        <div class="tips-box">
+          <h4>📚 Tips to Achieve Higher Grades</h4>
+          ${tipsHTML}
+        </div>
+        <div class="share-row">
+          <a href="https://wa.me/233531548864?text=${waMsg}" target="_blank" class="btn-wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Send via WhatsApp
+          </a>
+          <a href="mailto:cudjoemensah5@gmail.com?subject=BGEC103+Week3+Result+-+${encodeURIComponent(studentName)}&body=${mailBody}" class="btn-mail">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            Send via Email
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="breakdown-card">
+      <div class="bd-header">📊 MCQ Answer Breakdown</div>
+      <div class="bd-body">${bdHTML}</div>
+    </div>
+
+    <div class="breakdown-card">
+      <div class="bd-header">📝 Theory Answers & Voice Recordings</div>
+      <div class="bd-body">
+        ${theoryAnswers.map((t,i)=>{
+          const hasAudio = audioURLsMap[i];
+          const audioHTML = hasAudio ? `
+            <div style="margin-top:10px;padding:12px;background:#eef9f4;border-radius:10px;border:2px solid #a5d6a7;">
+              <div style="font-size:12px;font-weight:700;color:#1a6b3c;margin-bottom:6px;">🎧 Voice Recording — Q${i+26} (${studentName}):</div>
+              <audio controls src="${audioURLsMap[i]}" style="width:100%;height:38px;border-radius:6px;"></audio>
+              <a href="${audioURLsMap[i]}" download="Q${i+26}_${studentName.replace(/\s+/g,'_')}_voice.webm"
+                 style="display:inline-block;margin-top:6px;font-size:11px;color:#1a6b3c;font-weight:700;text-decoration:underline;">⬇️ Download audio</a>
+            </div>` : '';
+          return `<div style="margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #f5f5f5;">
+            <div style="font-size:11px;font-weight:800;color:#999;margin-bottom:6px;">Q${i+26} (${t.marks} marks): ${t.q.substr(0,100)}…</div>
+            <div style="font-size:13px;color:var(--ink);background:#fafafa;padding:10px;border-radius:8px;line-height:1.6;">${t.ans||'<em style="color:#bbb;">No answer provided</em>'}</div>
+            ${audioHTML}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="hp-footer">
+      <div class="hp-logo-row">
+        ${logoSVG}
+        <div style="text-align:left;">
+          <div style="font-family:'Playfair Display',serif;font-size:14px;"><span style="color:#008080;">Hang</span><span style="color:#f4a623;">Out</span></div>
+          <div style="font-size:8px;color:#aaa;letter-spacing:2px;">PUBLICATIONS</div>
+        </div>
+      </div>
+      HangOut Publications · University of Professional Studies, Accra (UPSA)<br>
+      BGEC103 – Business Communication · Week 3: Organisational Communication
+    </div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  if(sessionStorage.getItem(SESSION_LOCK_KEY)==='1'){ showScreen('lockedScreen'); return; }
+  showScreen('passwordScreen');
+});
+</script>
+</body>
+</html>
